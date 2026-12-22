@@ -74,11 +74,10 @@ After building, check the new images:
 
     docker image list
 
-The ``main`` image is tagged ``latest``:
+The output should look similar to this, with the ``main`` image tagged ``latest``:
 
-.. code-block:: console
+.. code-block:: text
 
-    $ docker image list
     REPOSITORY          TAG       IMAGE ID       CREATED         SIZE
     osrf/space-ros      latest    18a3c6709c93   2 hours ago     1.37GB
     osrf/space-ros      dev       ecf1761fc53e   2 hours ago     3.68GB
@@ -89,18 +88,19 @@ Open a shell in a container:
 
     docker run -it --rm osrf/space-ros:latest /bin/bash
 
-You should see a prompt similar to this:
-
-.. code-block:: console
-
-    spaceros-user@d10d85c68f0e:~/$
+The prompt changes to one similar to ``spaceros-user@d10d85c68f0e:~$``, which shows that you are now inside the container.
 
 Space ROS is installed in ``/opt/ros/spaceros`` (also available as ``${SPACEROS_DIR}``), and ``/opt/ros/spaceros/setup.bash`` is sourced when you start or attach to a container.
 Run the ``ros2`` command line tool to check that everything works:
 
 .. code-block:: console
 
-    spaceros-user@d10d85c68f0e:~/$ ros2
+    ros2
+
+The output starts with:
+
+.. code-block:: text
+
     usage: ros2 [-h] [--use-python-default-buffering] Call `ros2 <command> -h` for more detailed usage. ...
 
     ros2 is an extensible command-line tool for ROS 2.
@@ -121,7 +121,7 @@ Preparing Space ROS sources
 
 Space ROS sources and intermediate build artifacts are not included in the image.
 A manifest of the exact sources used to produce the image is saved as ``spaceros.repos`` in ``/opt/ros/spaceros/scripts``.
-To set up an equivalent colcon workspace:
+To set up an equivalent colcon workspace, run these commands inside the container:
 
 .. code-block:: console
 
