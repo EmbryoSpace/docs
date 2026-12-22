@@ -31,7 +31,7 @@ Released images are published on `Docker Hub <https://hub.docker.com/r/osrf/spac
 
     docker pull osrf/space-ros:latest
 
-Released ``dev`` images are tagged with a ``-dev`` suffix, for example ``osrf/space-ros:jazzy-2026.07.0-dev``.
+Released ``dev`` images are tagged with a ``-dev`` suffix, for example ``osrf/space-ros:jazzy-2026.10.0-dev``.
 
 Image variants
 --------------
